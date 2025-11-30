@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Book {{ room_type.name }}</title>
+
+    <style>
+        :root {
+            --bg: #f5f9ff;
+            --card: #ffffff;
+            --primary: #1976d2;
+            --text: #1f2d3d;
+            --muted: #6b7280;
+            --radius: 12px;
+            --shadow: 0 4px 16px rgba(0,0,0,0.08);
+            font-family: "Inter", Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .wrap {
+            max-width: 650px;
+            margin: 40px auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 26px;
+            margin-top: 0;
+        }
+
+        form {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+            form p {
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                font-size: 15px;
+            }
+
+        label {
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #d3e1f3;
+            background: #f8fbff;
+            outline: none;
+        }
+
+            input:focus,
+            select:focus,
+            textarea:focus {
+                border-color: var(--primary);
+                background: #ffffff;
+            }
+
+        button {
+            margin-top: 10px;
+            padding: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            background: var(--primary);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+            button:hover {
+                background: #145aa0;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrap">
+        <h1>Book {{ room_type.name }}</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Reserve</button>
+        </form>
+    </div>
+
+</body>
+</html>
+
+
+
+<!--<!doctype html><html><head><title>Book {{ room_type.name }}</title></head><body>
+<h1>Book {{ room_type }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Reserve</button></form>
+</body></html>-->

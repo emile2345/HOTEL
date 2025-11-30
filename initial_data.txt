@@ -1,0 +1,1 @@
+After creating virtualenv: python manage.py migrate && python manage.py createsuperuser

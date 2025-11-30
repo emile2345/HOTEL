@@ -1,0 +1,110 @@
+﻿~~~{"id":"40952","variant":"standard","title":"Pure CSS Room Types List"}
+{% load static %}
+
+<div class="container">
+    <h2 class="title">🏨 Available Room Types</h2>
+
+    {% if types %}
+    <div class="grid">
+
+        {% for t in types %}
+        <div class="card">
+            <h3 class="room-name">{{ t.name }}</h3>
+
+            <p class="info"><strong>Capacity:</strong> {{ t.capacity }} guests</p>
+            <p class="info"><strong>Price:</strong> ${{ t.base_price }} / night</p>
+
+            <a href="{% url 'hotel:create_reservation' t.id %}" class="btn">
+                Book Now
+            </a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="no-data">
+        No room types available.
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    body {
+        background: #f2f4f8;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 30px;
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+        color: #333;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+
+    .room-name {
+        margin: 0 0 10px;
+        color: #222;
+    }
+
+    .info {
+        margin: 5px 0;
+        color: #555;
+    }
+
+    .btn {
+        display: inline-block;
+        width: 100%;
+        padding: 10px;
+        margin-top: 15px;
+        text-align: center;
+        background: #1976d2;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background 0.3s;
+        font-weight: bold;
+    }
+
+        .btn:hover {
+            background: #0d47a1;
+        }
+
+    .no-data {
+        text-align: center;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        color: #777;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        width: 50%;
+        margin: 0 auto;
+    }
+</style>
